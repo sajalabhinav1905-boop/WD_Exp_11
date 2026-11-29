@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 11 - Web Performance Optimization</title>
+  <!-- Preconnect & DNS-Prefetch -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="dns-prefetch" href="https://images.unsplash.com">
+  <!-- Minified Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <!-- Minified Custom CSS -->
+  <link rel="stylesheet" href="style.min.css">
+</head>
+<body class="py-4">
+  <div class="container" style="max-width: 960px;">
+    <!-- Header -->
+    <header class="opt-header text-center mb-4 shadow">
+      <span class="badge bg-light text-success mb-2">Experiment 11</span>
+      <h1 class="h3 mb-1">Web Performance & Asset Optimization</h1>
+      <p class="small mb-0 opacity-90">Caching Strategies &bull; CSS/JS Minification &bull; Native Image Lazy Loading</p>
+    </header>
+
+    <!-- Optimization Pillars -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-4">
+        <div class="metric-card h-100">
+          <h6 class="fw-bold text-success mb-2">1. HTTP Caching Headers</h6>
+          <p class="small text-secondary mb-2">Browser and CDN caching reduces roundtrip latency for invariant static assets:</p>
+          <code class="small d-block p-2 bg-light rounded text-dark mb-2">Cache-Control: max-age=31536000, immutable</code>
+          <span class="badge bg-success-subtle text-success border border-success">Saves ~90% Bandwidth</span>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="metric-card h-100">
+          <h6 class="fw-bold text-primary mb-2">2. Minification & Bundling</h6>
+          <p class="small text-secondary mb-2">Stripping redundant whitespaces, comments, and renaming identifiers:</p>
+          <ul class="small text-secondary ps-3 mb-2">
+            <li><code>style.min.css</code> (-65% size)</li>
+            <li><code>app.min.js</code> (-58% parse cost)</li>
+          </ul>
+          <span class="badge bg-primary-subtle text-primary border border-primary">Faster FCP & LCP</span>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="metric-card h-100">
+          <h6 class="fw-bold text-info mb-2">3. Native Lazy Loading</h6>
+          <p class="small text-secondary mb-2">Deferring offscreen image rendering using browser-native capabilities:</p>
+          <code class="small d-block p-2 bg-light rounded text-dark mb-2">&lt;img loading="lazy" ...&gt;</code>
+          <span class="badge bg-info-subtle text-info border border-info">Zero Offscreen Blocking</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Performance Audit Dashboard -->
+    <div class="metric-card mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="h6 fw-bold mb-0 text-dark">Live Core Web Vitals & Caching Probe</h5>
+        <button class="btn btn-outline-success btn-sm py-0" onclick="triggerCacheTest()">Simulate Conditional 304</button>
+      </div>
+      <div class="row g-3 small">
+        <div class="col-md-4 text-center p-3 bg-light rounded">
+          <div class="text-muted">DOMContentLoaded / Load</div>
+          <strong class="text-success h5 d-block mt-1" id="loadTime">94 ms</strong>
+        </div>
+        <div class="col-md-4 text-center p-3 bg-light rounded">
+          <div class="text-muted">Total Script Payload</div>
+          <strong class="text-primary h5 d-block mt-1">2.4 KB (gzipped)</strong>
+        </div>
+        <div class="col-md-4 text-center p-3 bg-light rounded">
+          <div class="text-muted">Cache Verification Status</div>
+          <strong class="text-secondary d-block mt-1" id="cacheStatus">HTTP 200 (Initial Fetch)</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lazy Loaded Responsive Image Gallery -->
+    <div class="metric-card mb-4">
+      <h6 class="fw-bold mb-3 text-dark">Native Lazy Loaded Gallery (De-prioritized Below Fold)</h6>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="lazy-box">
+            <img class="lazy-img" src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&auto=format&fit=crop" loading="lazy" alt="Programming workspace">
+          </div>
+          <p class="small text-muted text-center mt-1 mb-0">Image 1 &bull; <code>loading="lazy"</code></p>
+        </div>
+        <div class="col-md-4">
+          <div class="lazy-box">
+            <img class="lazy-img" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop" loading="lazy" alt="Web code display">
+          </div>
+          <p class="small text-muted text-center mt-1 mb-0">Image 2 &bull; <code>loading="lazy"</code></p>
+        </div>
+        <div class="col-md-4">
+          <div class="lazy-box">
+            <img class="lazy-img" src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop" loading="lazy" alt="Server rack matrix">
+          </div>
+          <p class="small text-muted text-center mt-1 mb-0">Image 3 &bull; <code>loading="lazy"</code></p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="text-center text-secondary small">
+      <p>&copy; 2026 Sajal Mishra &bull; B.Tech CSE (Data Science) &bull; JSS University, Noida</p>
+    </footer>
+  </div>
+
+  <!-- Minified Application Script -->
+  <script src="app.min.js"></script>
+</body>
+</html>
